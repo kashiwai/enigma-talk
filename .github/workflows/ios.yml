@@ -49,6 +49,27 @@ jobs:
           cd src
           scripts/ci/ios-sim/build-core.sh "$GITHUB_WORKSPACE/core/$CORE_PKG"
 
+  # the app's own code against empty core libraries: finds mistakes in minutes, without waiting for the core
+  compile:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - name: Fetch upstream, apply enigma talk
+        run: scripts/checkout-upstream.sh src
+      - name: Stub core libraries, no servers
+        env:
+          ENIGMA_ALLOW_NO_SERVERS: "yes"
+        run: |
+          (cd src && sh scripts/ci/ios-stub-libs.sh)
+          scripts/write-config.sh src
+      - name: Compile
+        run: |
+          xcodebuild build -quiet -project src/apps/ios/SimpleX.xcodeproj -scheme "SimpleX (iOS)" -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/compile" \
+            -onlyUsePackageVersionsFromResolvedFile -skipPackagePluginValidation -skipMacroValidation \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
+
   app:
     needs: core
     runs-on: macos-26
@@ -74,7 +95,7 @@ jobs:
         env:
           ENIGMA_SERVERS: ${{ secrets.ENIGMA_SERVERS }}
           ENIGMA_SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
-          ENIGMA_ALLOW_NO_SERVERS: yes
+          ENIGMA_ALLOW_NO_SERVERS: "yes"
         run: |
           scripts/write-config.sh src
           echo "servers=$([ -n "$ENIGMA_SERVERS" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
