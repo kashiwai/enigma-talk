@@ -1,0 +1,223 @@
+A link for one person to connect|1人だけが使える招待リンク
+Add description|説明を追加
+Add message|メッセージを追加
+Address or 1-time link?|アドレスと使い捨てリンクの違い
+All data is kept private on your device.|データはすべて、この端末の中だけに保存されます。
+All messages|すべてのメッセージ
+Audio call|音声通話
+Bio|自己紹介
+Bio too large|自己紹介が長すぎます
+blocked|ブロック済み
+blocked by admin|管理者がブロック
+Blur media|画像をぼかす
+Bottom bar|下のバー
+Business address|ビジネスアドレス
+call|通話
+Calls prohibited!|通話は許可されていません
+Camera not available|カメラを使えません
+Can't call contact|この相手には電話できません
+Change automatic message deletion?|自動削除の設定を変更しますか？
+Change chat profiles|プロフィールを切り替え
+channel|チャンネル
+Channel|チャンネル
+Channels|チャンネル
+Chat already exists|チャットはすでにあります
+Chat already exists!|チャットはすでにあります
+Chat data|チャットのデータ
+Chat with admins|管理者とチャット
+Clear group?|グループの履歴を消しますか？
+Clear or delete group?|グループの履歴を消すか、削除しますか？
+Confirm contact deletion?|連絡先を削除しますか？
+Connect to %@|%@ に接続
+Connect via contact address|連絡先アドレスで接続
+Connect via link or QR code|リンクかQRコードでつながる
+Connect with %@|%@ とつながる
+Connection security|接続の安全性
+Connections|接続
+Contact|連絡先
+Contact deleted!|連絡先を削除しました
+Contact is deleted.|連絡先は削除されています。
+contact should accept…|相手の承認待ち…
+Contact will be deleted - this cannot be undone!|連絡先を削除します。元に戻せません。
+Conversation deleted!|会話を削除しました
+Create 1-time link|使い捨てリンクを作る
+Create group|グループを作る
+Create list|リストを作る
+Create your link|招待リンクを作る
+Create your public address|公開アドレスを作る
+Created at|作成日時
+Created at: %@|作成日時: %@
+Creating link…|リンクを作成中…
+Current profile|今のプロフィール
+Delete chat messages from your device.|この端末からメッセージを消します。
+Delete chat?|チャットを削除しますか？
+Delete contact?|連絡先を削除しますか？
+Delete and notify contact|削除して相手に知らせる
+Delete without notification|知らせずに削除
+Delete list?|リストを削除しますか？
+Details|詳細
+Disable|オフにする
+Disabled|オフ
+Dismiss|閉じる
+Don't save|保存しない
+Done|完了
+Download|ダウンロード
+Download files|ファイルをダウンロード
+Edit description|説明を編集
+Enable camera access|カメラの使用を許可
+Enable link previews?|リンクのプレビューをオンにしますか？
+Enabled|オン
+Encryption renegotiation in progress.|暗号の鍵を作り直しています。
+Enter group name…|グループ名を入力…
+Enter your name…|名前を入力…
+Error opening chat|チャットを開けませんでした
+Error saving profile|プロフィールを保存できませんでした
+Errors|エラー
+Expand|広げる
+expired|期限切れ
+failed|失敗
+Favorites|お気に入り
+File status|ファイルの状態
+File status: %@|ファイルの状態: %@
+Files|ファイル
+Files and media not allowed|ファイルと画像は送れません
+Filter|絞り込み
+For me|自分から
+For anyone to reach you|誰でもあなたに連絡できます
+Forward|転送
+Forward messages|メッセージを転送
+Forwarded|転送済み
+Forwarded from|転送元
+Fully decentralized – visible only to members.|メンバーだけに見えるグループです。
+group|グループ
+Group already exists|グループはすでにあります
+Group already exists!|グループはすでにあります
+Groups|グループ
+Help & support|ヘルプ
+Images|画像
+Invalid link|リンクが正しくありません
+Invalid name!|使えない名前です
+Invalid QR code|QRコードが正しくありません
+Invite member|メンバーを招待
+Invite someone privately|1人だけを招待
+Keep|残す
+Keep conversation|会話を残す
+Keep unused invitation?|使っていない招待を残しますか？
+Leave chat?|チャットから退出しますか？
+Let someone connect to you|友達を招待する
+link|リンク
+Links|リンク
+List|リスト
+List name...|リスト名…
+Loading profile…|プロフィールを読み込み中…
+Medium|中
+message|メッセージ
+Message status|メッセージの状態
+Message status: %@|メッセージの状態: %@
+Messages are protected by **end-to-end encryption**.|メッセージは**エンドツーエンド暗号化**で守られています。
+Messages in this chat will never be deleted.|このチャットのメッセージは自動では消えません。
+Migrate device|端末の引っ越し
+Migrate to another device|別の端末へ引っ越す
+More|その他
+More privacy|さらにプライバシーを守る
+new|新規
+New chat|新しいチャット
+No chats|チャットはありません
+No chats found|チャットが見つかりません
+No unread chats|未読のチャットはありません
+No permission to record speech|録音が許可されていません
+No permission to record video|録画が許可されていません
+Notes|メモ
+Nothing selected|何も選ばれていません
+OK|OK
+Only delete conversation|会話だけを削除
+Open group|グループを開く
+Open new chat|新しいチャットを開く
+Open to accept|開いて承認
+Open to connect|開いて接続
+Open to join|開いて参加
+Opening app…|開いています…
+Or scan QR code|またはQRコードを読み取る
+Or show QR in person or via video call.|または、会ったときやビデオ通話でQRを見せます。
+Or show this code|またはこのコードを見せる
+Or to share privately|または個別に共有する
+Or use this QR - print or show online.|またはこのQRを印刷や画面で見せます。
+other|その他
+Paste the link you received|受け取ったリンクを貼り付け
+Pending|保留中
+Please ask your contact to enable calls.|通話をオンにするよう、相手に頼んでください。
+Protect IP address|IPアドレスを守る
+Reachable chat toolbar|片手で届くツールバー
+Received messages|受信したメッセージ
+Reconnect|再接続
+reconnecting…|再接続中…
+Reject member?|メンバーを断りますか？
+rejected|お断り済み
+Remind me later|あとで知らせる
+Report|報告
+Reports|報告
+Retry|もう一度
+Save list|リストを保存
+Save your profile?|プロフィールを保存しますか？
+Saved|保存済み
+Saved message|保存したメッセージ
+Scan / Paste link|QRを読み取る・リンクを貼る
+search|検索
+Search files|ファイルを検索
+Search images|画像を検索
+Search links|リンクを検索
+Search videos|動画を検索
+Search voice messages|音声メッセージを検索
+Search or paste SimpleX link|検索、またはリンクを貼り付け
+Select chat profile|プロフィールを選ぶ
+Send contact request?|連絡先の申請を送りますか？
+Send message to enable calls.|通話するには、先にメッセージを送ってください。
+Send request|申請を送る
+Send request without message|メッセージなしで申請
+Send the link via any messenger - it's secure. Ask to paste into SimpleX.|リンクはどのアプリで送っても安全です。相手にenigma talkへ貼り付けてもらってください。
+Sent messages|送信したメッセージ
+Server address|サーバーのアドレス
+Settings were changed.|設定が変わりました。
+Share 1-time link with a friend|使い捨てリンクを友達に送る
+Share address publicly|アドレスを公開する
+Share profile|プロフィールを共有
+Share this 1-time invite link|この使い捨てリンクを送る
+Share via chat|チャットで共有
+SimpleX address and 1-time links are safe to share via any messenger.|アドレスと使い捨てリンクは、どのアプリで送っても安全です。
+SimpleX address or 1-time link?|アドレスと使い捨てリンクの違い
+SimpleX address settings|アドレスの設定
+SimpleX links not allowed|リンクは送れません
+Size|サイズ
+Soft|弱
+Statistics|統計
+Strong|強
+Talk to someone|誰と話しますか？
+Tap Connect to chat|「接続」を押すと話せます
+Tap Connect to send request|「接続」を押して申請を送る
+Tap Join group|「参加」を押してください
+Tap to Connect|押して接続
+Tap to paste link|押してリンクを貼り付け
+Tap to scan|押して読み取る
+The code you scanned is not a SimpleX link QR code.|読み取ったQRは、招待用のコードではありません。
+The text you pasted is not a SimpleX link.|貼り付けた文字は、招待リンクではありません。
+To protect against your link being replaced, you can compare contact security codes.|リンクのすり替えを防ぐには、相手とセキュリティコードを見比べてください。
+To record speech please grant permission to use Microphone.|録音するには、マイクの使用を許可してください。
+To record video please grant permission to use Camera.|録画するには、カメラの使用を許可してください。
+Top bar|上のバー
+Total|合計
+Use from desktop|パソコンから使う
+video|動画
+Videos|動画
+Voice messages not allowed|音声メッセージは送れません
+Wait|待つ
+you|あなた
+You are already connecting to %@.|すでに %@ に接続中です。
+You are already connecting via this one-time link!|このリンクではすでに接続中です。
+You can view invitation link again in connection details.|招待リンクは、接続の詳細でもう一度見られます。
+You need to allow your contact to call to be able to call them.|電話するには、相手からの通話も許可してください。
+You will be able to send messages **only after your request is accepted**.|**申請が承認されたあと**にメッセージを送れます。
+You will stop receiving messages from this chat. Chat history will be preserved.|このチャットのメッセージは届かなくなります。履歴は残ります。
+Your contact|あなたの連絡先
+Your group|あなたのグループ
+Your profile|あなたのプロフィール
+Your public address|あなたの公開アドレス

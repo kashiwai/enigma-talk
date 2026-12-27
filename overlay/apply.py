@@ -144,6 +144,22 @@ edit("SimpleXChat/Theme/ThemeTypes.swift",
 edit("Shared/Assets.xcassets/AccentColor.colorset/Contents.json",
      ('"blue" : "1.000"', '"blue" : "0.322"', 1), ('"green" : "0.533"', '"green" : "0.478"', 1), ('"red" : "0.000"', '"red" : "0.122"', 1))
 
+cards = "Shared/Views/NewChat/OnboardingCards.swift"
+cut(cards, "    static let lightStops: [Gradient.Stop] = [\n", "    static let gradientAngle", """\
+    static let lightStops: [Gradient.Stop] = [
+        .init(color: Color(red: 0.76, green: 0.92, blue: 0.82), location: 0.0),
+        .init(color: Color(red: 0.87, green: 0.96, blue: 0.90), location: 0.6),
+        .init(color: Color(red: 0.95, green: 0.99, blue: 0.96), location: 1.0)
+    ]
+
+    static let darkStops: [Gradient.Stop] = [
+        .init(color: Color(red: 0.03, green: 0.15, blue: 0.10), location: 0.2),
+        .init(color: Color(red: 0.05, green: 0.24, blue: 0.16), location: 0.6),
+        .init(color: Color(red: 0.12, green: 0.48, blue: 0.32), location: 1.0)
+    ]
+
+""")
+
 # --- icons and logos
 shutil.copytree(HERE / "Assets.xcassets", IOS / "Shared/Assets.xcassets", dirs_exist_ok=True)
 
@@ -156,6 +172,15 @@ for line in ja.read_text(encoding="utf-8").split("\n"):
     if m and "SimpleX" in m[2] and not KEEP.search(m[1]):
         line = f"{m[1]} = {re.sub(r'SimpleX(?: Chat|チャット| チャット)?', 'enigma talk', m[2])};"
     out.append(line)
+have = {m[1] for m in (re.match(r'^"((?:[^"\\]|\\.)*)" = ', x) for x in out) if m}
+SPEC = re.compile(r"%(?:\d+\$)?(?:lld|ld|@|d)")
+for n, row in enumerate((HERE / "ja.txt").read_text(encoding="utf-8").splitlines(), 1):
+    key, _, value = row.partition("|")
+    if not value or '"' in row or SPEC.findall(key) != SPEC.findall(value):
+        sys.exit(f"ja.txt line {n}: {row!r}")
+    if key not in have:
+        out += [f'"{key}" = "{value}";', ""]
+        have.add(key)
 ja.write_text("\n".join(out), encoding="utf-8")
 for p in IOS.glob("*.lproj/*InfoPlist.strings"):
     p.write_text(p.read_text(encoding="utf-8").replace('"SimpleX"', '"enigma talk"').replace("SimpleX", "enigma talk"), encoding="utf-8")

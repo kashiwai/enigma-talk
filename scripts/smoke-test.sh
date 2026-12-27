@@ -45,5 +45,7 @@ if [ "$servers" = true ]; then
     echo "error: the chats are not shown"
     exit 1
   fi
+  axe tap --label Allow --wait-timeout 10 --post-delay 3 --udid "$sim" || axe tap --label 許可 --wait-timeout 5 --post-delay 3 --udid "$sim" || true
+  shot 4-home
 fi
 echo "smoke test passed"

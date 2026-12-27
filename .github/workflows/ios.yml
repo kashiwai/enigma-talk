@@ -107,17 +107,19 @@ jobs:
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim" \
             -onlyUsePackageVersionsFromResolvedFile -skipPackagePluginValidation -skipMacroValidation \
             ARCHS=arm64 CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
+      # the public download has no server settings; the test runs that same download with the settings put back
+      - name: Pack for the simulator, without server settings
+        env:
+          ENIGMA_SERVERS: ${{ secrets.ENIGMA_SERVERS }}
+        run: |
+          scripts/package-simulator.sh "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/SimpleX.app" "$RUNNER_TEMP/enigma-talk-simulator.zip"
+          mkdir "$RUNNER_TEMP/ready"
+          ENIGMA_APP_ZIP="$RUNNER_TEMP/enigma-talk-simulator.zip" scripts/run-simulator.sh --prepare "$RUNNER_TEMP/ready"
       - name: Try it in the simulator
         run: |
           src/scripts/ci/ios-sim/install-axe.sh
           export PATH="$(tail -n 1 "$GITHUB_PATH"):$PATH"
-          scripts/smoke-test.sh "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/SimpleX.app" "$RUNNER_TEMP/shots" "${{ steps.config.outputs.servers }}"
-      - name: Build for iPhone, unsigned
-        run: |
-          xcodebuild build -quiet -project src/apps/ios/SimpleX.xcodeproj -scheme "SimpleX (iOS)" -configuration Release \
-            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/device" \
-            -onlyUsePackageVersionsFromResolvedFile -skipPackagePluginValidation -skipMacroValidation \
-            CODE_SIGNING_ALLOWED=NO
+          scripts/smoke-test.sh "$RUNNER_TEMP/ready/enigma talk.app" "$RUNNER_TEMP/shots" true
       # only the pictures: the built app holds the server passwords and anyone could download it from a public repository
       - name: Keep the screenshots
         if: always()
@@ -129,3 +131,40 @@ jobs:
       - name: Show the screenshots in a branch
         if: always()
         run: scripts/keep-screenshots.sh "$RUNNER_TEMP/shots"
+      - name: Offer the simulator app for download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete simulator-preview --yes --cleanup-tag || true
+          gh release create simulator-preview "$RUNNER_TEMP/enigma-talk-simulator.zip" --prerelease --target "$GITHUB_SHA" \
+            --title "enigma talk: iPhoneシミュレータ用" \
+            --notes "Macのシミュレータで試すための版です。サーバーの設定は入っていません。scripts/run-simulator.sh で起動します。"
+
+  device:
+    needs: core
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/cache/restore@v5
+        with:
+          path: core/pkg-ios-aarch64-swift-json.zip
+          key: core-${{ hashFiles('upstream.txt') }}
+          fail-on-cache-miss: true
+      - name: Fetch upstream, apply enigma talk, prepare
+        env:
+          ENIGMA_ALLOW_NO_SERVERS: "yes"
+        run: |
+          scripts/checkout-upstream.sh src
+          mkdir -p ~/Downloads && cp "core/$CORE_PKG" ~/Downloads/
+          scripts/write-config.sh src
+          cd src
+          scripts/ci/ios-sim/use-macos26-sdk.sh
+          scripts/ci/ios-sim/prepare-libs.sh
+          scripts/ios/update-pbxproj.sh
+      - name: Build for iPhone, unsigned
+        run: |
+          xcodebuild build -quiet -project src/apps/ios/SimpleX.xcodeproj -scheme "SimpleX (iOS)" -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/device" \
+            -onlyUsePackageVersionsFromResolvedFile -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO
