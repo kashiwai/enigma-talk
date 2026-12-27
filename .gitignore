@@ -1,0 +1,6 @@
+Local.xcconfig
+enigma-servers.txt
+/src/
+/core/
+.DS_Store
+__pycache__/

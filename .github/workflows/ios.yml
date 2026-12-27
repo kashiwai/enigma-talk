@@ -1,0 +1,105 @@
+name: iOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["overlay/**", "scripts/**", "upstream.txt", ".github/workflows/ios.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CORE_PKG: pkg-ios-aarch64-swift-json.zip
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+  DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
+
+jobs:
+  # the encryption and network core, built from the unchanged upstream source; kept in a cache per upstream commit
+  core:
+    runs-on: macos-26
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v5
+        id: cache
+        with:
+          path: core/pkg-ios-aarch64-swift-json.zip
+          key: core-${{ hashFiles('upstream.txt') }}
+      - name: Fetch upstream
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: scripts/checkout-upstream.sh src
+      - name: Use the macOS 26 SDK
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: src/scripts/ci/ios-sim/use-macos26-sdk.sh
+      - uses: simplex-chat/setup-haskell-action@v2
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          ghc-version: 9.6.3
+          cabal-version: 3.10.2.0
+      - name: Build core
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          brew install openssl@3 libffi gmp
+          cd src
+          scripts/ci/ios-sim/build-core.sh "$GITHUB_WORKSPACE/core/$CORE_PKG"
+
+  app:
+    needs: core
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/cache/restore@v5
+        with:
+          path: core/pkg-ios-aarch64-swift-json.zip
+          key: core-${{ hashFiles('upstream.txt') }}
+          fail-on-cache-miss: true
+      - name: Fetch upstream, apply enigma talk
+        run: scripts/checkout-upstream.sh src
+      - name: Prepare core libraries
+        run: |
+          mkdir -p ~/Downloads && cp "core/$CORE_PKG" ~/Downloads/
+          cd src
+          scripts/ci/ios-sim/use-macos26-sdk.sh
+          scripts/ci/ios-sim/prepare-libs.sh
+          scripts/ios/update-pbxproj.sh
+      - name: Write server settings
+        id: config
+        env:
+          ENIGMA_SERVERS: ${{ secrets.ENIGMA_SERVERS }}
+          ENIGMA_SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
+          ENIGMA_ALLOW_NO_SERVERS: yes
+        run: |
+          scripts/write-config.sh src
+          echo "servers=$([ -n "$ENIGMA_SERVERS" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Build for the simulator
+        run: |
+          xcodebuild build -quiet -project src/apps/ios/SimpleX.xcodeproj -scheme "SimpleX (iOS)" -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim" \
+            -onlyUsePackageVersionsFromResolvedFile -skipPackagePluginValidation -skipMacroValidation \
+            ARCHS=arm64 CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
+      - name: Try it in the simulator
+        run: |
+          src/scripts/ci/ios-sim/install-axe.sh
+          export PATH="$(tail -n 1 "$GITHUB_PATH"):$PATH"
+          scripts/smoke-test.sh "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/SimpleX.app" "$RUNNER_TEMP/shots" "${{ steps.config.outputs.servers }}"
+      - name: Build for iPhone, unsigned
+        run: |
+          xcodebuild build -quiet -project src/apps/ios/SimpleX.xcodeproj -scheme "SimpleX (iOS)" -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/device" \
+            -onlyUsePackageVersionsFromResolvedFile -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO
+      # only the pictures: the built app holds the server passwords and anyone could download it from a public repository
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: ${{ runner.temp }}/shots/*.png
+          retention-days: 30
