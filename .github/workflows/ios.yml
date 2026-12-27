@@ -72,6 +72,8 @@ jobs:
 
   app:
     needs: core
+    permissions:
+      contents: write # the branch with the screenshots
     runs-on: macos-26
     timeout-minutes: 90
     steps:
@@ -124,3 +126,6 @@ jobs:
           name: screenshots
           path: ${{ runner.temp }}/shots/*.png
           retention-days: 30
+      - name: Show the screenshots in a branch
+        if: always()
+        run: scripts/keep-screenshots.sh "$RUNNER_TEMP/shots"
